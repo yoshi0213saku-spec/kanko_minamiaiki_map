@@ -39,8 +39,8 @@ button:focus-visible,.pin:focus-visible,a:focus-visible{outline:3px solid var(--
 #card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 4px;font-size:15px}
 #card dt{color:var(--sub);white-space:nowrap}#card dd{margin:0}
 .legend{border-left:4px solid var(--water);padding:6px 12px;background:light-dark(#eef5fa,#132a33);border-radius:0 10px 10px 0;font-size:15px}
-.nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.nav button,.nav a{flex:1 1 120px;font:inherit;font-size:15px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.nav{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.nav button,.nav a{font:inherit;font-size:15px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
 .nav a{background:var(--forest);color:#fff;border-color:var(--forest)}
 h3{font-size:20px;margin:30px 0 8px;font-weight:900}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -193,11 +193,8 @@ function show(i,scroll){
   <p>${esc(s.t)}</p>
   ${s.leg?`<div class="legend">${esc(s.leg)}</div>`:''}
   <dl>${s.d.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-  <div class="nav"><button type="button" id="prev">← 前の場所</button><button type="button" id="next">次の場所 →</button>
-  <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Googleマップで見る</a></div>`;
- const v=visible();
- document.getElementById('prev').onclick=()=>{const k=v.indexOf(cur);show(v[(k-1+v.length)%v.length],false)};
- document.getElementById('next').onclick=()=>{const k=v.indexOf(cur);show(v[(k+1)%v.length],false)};
+  <div class="nav"><button type="button" id="back">案内地図に戻る</button><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Googleマップで見る</a></div>`;
+ document.getElementById('back').onclick=()=>document.querySelector('.mapwrap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
  paint();
  if(scroll){const c=document.getElementById('card');const r=c.getBoundingClientRect();if(r.top>innerHeight*.6||r.top<0)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 }
