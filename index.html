@@ -5,58 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>南相木村 観光マップ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 山里の道ばたに立つ、手描きの観光案内板。やさしく、落ち着いて。
-   IDEA: 村の入口にある絵地図の看板。札をさわると、その場所の説明が読める。
-   PICTURE: 南相木川が東のダムから西へ流れ、御座山と天狗山にはさまれた谷の絵地図。
-   COLOUR and TYPE: 深い森の緑、川の青、柿色の札。Zen Kaku Gothic New。
-   LAYOUT: 題、絵地図、案内札、一覧、年中行事。スマホで縦一列。 */
+/* VOICE: 旅の冊子の見開きにある、水彩の手描きイラストマップ。明るく、やさしく。
+   IDEA: 若葉色の山あいを桃色の道と水色の川が走り、建物は小さな絵で描く。位置は緯度経度どおり。
+   PICTURE: 西の村の入口（不戦の像）から中島、立岩湖、立原高原、東の南相木ダムまでを一枚に。
+   COLOUR and TYPE: 若葉の緑、桃色の道、水色の川、朱の点と文字。Zen Maru Gothic と Zen Kaku Gothic New。
+   LAYOUT: 題、地図（横にずらせる）、種類の絞りこみ、案内札、アクセス。 */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f7f2,#0f1c17);--ink:light-dark(#1b2a24,#e8efe9);--sub:light-dark(#53635b,#a9b9b0);
---forest:#173d32;--land:light-dark(#dbe7cf,#22372d);--land2:light-dark(#c7d9b8,#2b4537);
---mtA:light-dark(#7fa37a,#3f6a52);--mtB:light-dark(#5d8460,#2f533f);--snow:light-dark(#f4f6ef,#c9d6cf);
---water:light-dark(#3d8fc0,#4fa3d3);--pin:#e4572e;--card:light-dark(#ffffff,#16271f);--line:light-dark(#dde3d8,#2c3f35)}
+--bg:light-dark(#f6f8ef,#122019);--ink:light-dark(#2a2622,#ece8e0);--sub:light-dark(#6b645b,#b3aca1);
+--forest:#3f7a4a;--red:#d63b2a;--card:light-dark(#ffffff,#1a2a22);--line:light-dark(#e1e6d6,#2e3f37)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--forest);color:#eef4ef;padding:22px max(5vw,16px) 18px}
-header h1{margin:0;font-size:clamp(30px,8vw,46px);line-height:1.05;font-weight:900;text-wrap:balance}
-header p{margin:8px 0 0;font-size:15px;color:#c8dbcf}
-main{max-width:760px;margin:0 auto;padding:0 max(3vw,10px) 40px}
-.mapwrap{margin:14px 0 0;background:var(--land);border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative}
-.mapwrap svg{display:block;width:100%;height:auto;touch-action:manipulation}
+header{background:var(--forest);color:#fff;padding:18px max(5vw,16px) 14px}
+header h1{margin:0;font:900 clamp(28px,7.5vw,42px)/1.1 "Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;text-wrap:balance}
+header p{margin:6px 0 0;font-size:15px;color:#e1efdf}
+main{max-width:960px;margin:0 auto;padding:0 max(3vw,10px) 40px}
+.mapwrap{margin:14px 0 0;background:#eef5df;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.mapbtns{display:flex;gap:8px;padding:10px;background:#fbfbf4}
+.mapbtns button{flex:1 1 0;font:inherit;font-size:15px;font-weight:700;min-height:44px;border-radius:22px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.mapbtns button+button{background:var(--red)}
+.mapscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mapscroll svg{display:block;width:max(100%,1060px);height:auto}
 .note{font-size:13px;color:var(--sub);margin:6px 4px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .chips button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
-button:focus-visible,.pin:focus-visible,a:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+button:focus-visible,.spot:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #card{margin-top:14px;background:var(--card);border-radius:18px;border:1px solid var(--line);padding:18px 18px 16px;scroll-margin-top:12px}
-#card .kind{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--pin);border-radius:6px;padding:1px 9px}
-#card h2{margin:8px 0 2px;font-size:clamp(24px,6.4vw,32px);line-height:1.15;font-weight:900}
+#card .kind{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 9px}
+#card h2{margin:8px 0 2px;font:900 clamp(24px,6.4vw,30px)/1.2 "Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
 #card .yomi{font-size:14px;color:var(--sub)}
 #card p{margin:10px 0}
 #card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 4px;font-size:15px}
 #card dt{color:var(--sub);white-space:nowrap}#card dd{margin:0}
-.legend{border-left:4px solid var(--water);padding:6px 12px;background:light-dark(#eef5fa,#132a33);border-radius:0 10px 10px 0;font-size:15px}
+.legend{border-left:4px solid #eea3a6;padding:6px 12px;background:light-dark(#fdf1f1,#2a1c1d);border-radius:0 10px 10px 0;font-size:15px}
 .nav{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .nav button,.nav a{font:inherit;font-size:15px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
 .nav a{background:var(--forest);color:#fff;border-color:var(--forest)}
 h3{font-size:20px;margin:30px 0 8px;font-weight:900}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .list button{width:100%;text-align:left;font:inherit;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.list button[aria-current=true]{border-color:var(--pin);box-shadow:0 0 0 2px var(--pin) inset}
-.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pin);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}
+.list button[aria-current=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.num{flex:none;width:30px;text-align:center;font-size:22px;font-weight:900;color:var(--red);line-height:1}
 .list small{display:block;color:var(--sub);font-size:13px;line-height:1.3}
 .events{display:grid;gap:10px}
 .ev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.ev b{display:block;font-size:17px}.ev span{font-size:13px;color:var(--pin);font-weight:700}
+.ev b{display:block;font-size:17px}.ev span{font-size:13px;color:var(--red);font-weight:700}
 .ev p{margin:4px 0 0;font-size:15px}
 footer{font-size:13px;color:var(--sub);margin-top:26px;line-height:1.6}
-.mapbtns{display:flex;gap:8px;padding:10px;background:var(--land)}
-.mapbtns button{flex:1 1 0}
-.mapbtns button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--forest);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
-.mapbtns button+button{background:var(--pin)}
 .sheet{position:fixed;inset:0;background:rgba(10,20,15,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet[hidden]{display:none}
 .panel{background:var(--bg);width:100%;max-width:760px;max-height:82vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:6px 16px 24px;animation:up .25s ease}
@@ -64,24 +62,28 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;line-height:1.6}
 .phead h3{margin:0}
 .close{font:inherit;font-size:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
+/* map text */
+.t{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:14px;fill:#4b3b2e;paint-order:stroke;stroke:#fffdf4;stroke-width:4px;stroke-linejoin:round}
+.sign rect{fill:#f3dfb6;stroke:#9b7a4e;stroke-width:1.5}
+.spot{cursor:pointer}
+.spot .lb{font:900 17px "Zen Maru Gothic",sans-serif;fill:#c8331f;paint-order:stroke;stroke:#fffdf4;stroke-width:5px;stroke-linejoin:round}
+.spot .hl{fill:#ffe98a;opacity:0}
+.spot.on .hl{opacity:.95}
+.spot.dim{opacity:.3}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}}
-.pin{cursor:pointer}
-.pin .dot{transition:transform .25s ease;transform-box:fill-box;transform-origin:center bottom}
-.pin.on .dot{transform:scale(1.35)}
-.pin.dim{opacity:.28}
-.lbl{font:700 12px "Zen Kaku Gothic New",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
-.big{font-size:14px;font-weight:900}
-@media(prefers-reduced-motion:reduce){.pin .dot{transition:none}}
 </style>
 </head>
 <body>
 <header>
 <h1>南相木村 観光マップ</h1>
-<p>地図の札（番号）をさわると、その場所の案内が出ます。</p>
+<p>案内場所をクリックすると、詳細の説明があります。</p>
 </header>
 <main>
-<div class="mapwrap"><div class="mapbtns"><button type="button" id="openSpots">見どころ一覧</button><button type="button" id="openEvents">村の行事</button></div><svg id="map" viewBox="0 0 400 470" role="img" aria-label="南相木村の絵地図"></svg></div>
-<p class="note">絵地図のため、位置や距離はおおよそです。北が上。</p>
+<div class="mapwrap">
+<div class="mapbtns"><button type="button" id="openSpots">見どころ一覧</button><button type="button" id="openEvents">村の行事</button></div>
+<div class="mapscroll" id="mapscroll"><svg id="map" viewBox="0 0 1140 660" role="img" aria-label="南相木村の観光イラストマップ"></svg></div>
+</div>
+<p class="note">地図は横にずらせます。赤い点が実際の場所で、絵はそのそばに描いています。北が上。</p>
 
 <div class="chips" id="chips" role="group" aria-label="種類で絞りこむ"></div>
 
@@ -99,109 +101,193 @@ footer{font-size:13px;color:var(--sub);margin-top:26px;line-height:1.6}
 <div class="ev"><span>秋・事前予約制</span><b>南相木ダムふれあいウォーク</b><p>10kmと5.5kmの2コース。受付は9月下旬から、定員になりしだい締め切りです。</p></div>
 </div></div></div>
 
-<h3>村へのアクセス</h3>
-<p style="margin:0">JR小海線 小海駅から村営バスで約30分。車は中部横断道 佐久ICから約50分（約44km）。</p>
 
-<footer>
-案内の内容は、長野県・観光サイトなどの公開情報をもとにまとめたものです。営業時間や道路の通行止め（冬期閉鎖など）は、お出かけ前に南相木村役場（0267-78-2121）などでご確認ください。登山道の距離・時間・駐車台数は目安です。
-</footer>
 </main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+ <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#c8331f"/></marker>
+ <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+ <symbol id="tree" viewBox="-14 -30 28 34" overflow="visible"><rect x="-1.6" y="-6" width="3.2" height="9" fill="#8a6a4a"/><circle cx="0" cy="-16" r="11" fill="#6fae4f"/><circle cx="-5" cy="-12" r="7" fill="#83c05e"/><circle cx="4" cy="-20" r="6" fill="#9ccf70" opacity=".9"/></symbol>
+ <symbol id="tree2" viewBox="-14 -30 28 34" overflow="visible"><rect x="-1.6" y="-6" width="3.2" height="9" fill="#8a6a4a"/><circle cx="0" cy="-15" r="10" fill="#a9d46f"/><circle cx="-4" cy="-11" r="6" fill="#bfe07f"/><circle cx="4" cy="-19" r="5" fill="#d0e98f"/></symbol>
+ <symbol id="pine" viewBox="-12 -38 24 42" overflow="visible"><rect x="-1.5" y="-4" width="3" height="7" fill="#7a5a3a"/><path d="M0 -36 L9 -20 L4 -20 L11 -8 L5 -8 L12 2 L-12 2 L-5 -8 L-11 -8 L-4 -20 L-9 -20Z" fill="#3f8a4c"/><path d="M0 -36 L9 -20 L4 -20 L11 -8 L5 -8 L12 2 L0 2Z" fill="#2f7340"/></symbol>
+ <symbol id="flw" viewBox="-6 -6 12 12" overflow="visible"><circle r="2.2" fill="#f3a3c0"/><circle cx="4" cy="2" r="1.8" fill="#f7c6d6"/><circle cx="-3" cy="3" r="1.6" fill="#fff"/></symbol>
+</defs>
+</svg>
 
 <script>
 {
-const KINDS={water:'滝・水辺',mt:'山',spa:'温泉・宿',dam:'ダム'};
+const KINDS={rekishi:'歴史・神社',shisetsu:'村の施設',water:'滝・湖',spa:'温泉・高原',dam:'ダム'};
+// x,y = 実際の場所（緯度経度から）  v = 絵の種類と位置  l = 文字の位置
 const S=[
-{n:'御三甕の滝',y:'おみかのたき',k:'water',x:132,yy:212,
- t:'長野県の名勝に指定された滝。「上（かみ）んぶち」「中（なか）んぶち」「下（しも）んぶち」とよばれる、甕（かめ）のような形をした三つの滝つぼが連なります。一番大きい中んぶちは高さ約16m、滝つぼの深さは約7mあります。',
- leg:'昔、和田の家に嫁いだ心やさしい娘「おみか」が、嫁入り道具の着物をねたんだ姑に滝つぼへ突き落とされた――という悲しい言い伝えが残り、滝の名の由来となっています。',
- d:[['場所','村の中心・和田地区（小学校と諏訪神社のそば）'],['歩き方','諏訪神社の裏の説明板の脇から遊歩道。祝平（ほうだいら）方面からも遊歩道があります'],['季節','四季を通じて。南相木川の本流で、水量は一年中ほぼ変わりません']]},
-{n:'立岩湖',y:'たていわこ',k:'water',x:214,yy:250,
- t:'昔から釣りの盛んな湖。一年中釣りが楽しめ、冬は氷の上で穴釣り（シナノユキマス・ワカサギ）ができます。湖をぐるりと回る道は散歩にもぴったりで、四季折々の景色が楽しめます。',
- d:[['散策','湖畔の周回道路 約1km・約15分'],['設備','立岩湖駐車場・公衆トイレ'],['近く','車で約5分上ると滝見の湯']]},
-{n:'立岩の滝',y:'たていわのたき',k:'water',x:190,yy:268,
- t:'立岩湖のそばにかかる滝。高さ約15mの流れと、滝の下にそびえる大きな岩「立岩」との取り合わせが見どころです。南相木川沿いの滝は車を降りてすぐのところが多く、気軽に滝めぐりができます。',
- d:[['場所','立岩湖の近く'],['楽しみ方','立岩湖の散策とあわせて']]},
-{n:'犬ころの滝',y:'いぬころのたき',k:'water',x:276,yy:283,
- t:'南相木温泉「滝見の湯」のすぐ横に落ちる滝。湯上がりや食事のあとに気軽に見に行けます。温泉の浴場の窓からも眺められます。',
- leg:'変わった名前は、このあたりの古い地名「犬殺し場」にちなむといわれます。狼などを追いつめた場所とも、犬が転げ落ちた場所ともいわれています。',
- d:[['場所','滝見の湯の横（立岩湖の上流）']]},
-{n:'南相木温泉 滝見の湯',y:'たきみのゆ',k:'spa',x:258,yy:262,
- t:'南相木渓谷にある日帰り温泉。地下約1600mからくみ上げる弱アルカリ性の湯は肌にやさしく、露天風呂や打たせ湯もあります。週替わりの浴場のうち片方からは、犬ころの滝が見えます。',
- leg:'名物は村産そば粉100%、石臼でひいた香り高い「相木そば」。南相木川で育った岩魚（いわな）の唐揚げと組み合わせた「相木定食」も人気です。',
- d:[['近く','立岩湖から車で約5分'],['行事','秋に新蕎麦祭り']]},
-{n:'立岩湖交流センター 立岩荘',y:'たていわそう',k:'spa',x:236,yy:232,
- t:'立岩湖のほとりに建つ静かな宿。手作りの郷土料理が好評で、ロビーから湖を望めます。釣り・登山・滝めぐりの拠点にちょうどよく、入漁券つきの宿泊プランもあります。',
- d:[['住所','南佐久郡南相木村5567-1'],['交通','小海駅から村営バスで約30分']]},
-{n:'南相木ダム（奥三川湖）',y:'みなみあいきだむ・おくみかわこ',k:'dam',x:338,yy:330,
- t:'南相木川の最上流にある、岩や土砂を積み上げてつくったロックフィルダム。高さ136m、幅444m。平成16年（2004年）に完成した、神流川（かんながわ）発電所の上部調整池です。',
- leg:'標高1532m。大規模なダムとしては日本一高い場所にあります。',
- d:[['閉鎖','12月〜4月は閉鎖'],['駐車場','普通車10台'],['行事','秋に「ふれあいウォーク」']]},
-{n:'御座山',y:'おぐらさん',k:'mt',x:300,yy:78,
- t:'北相木村との境にそびえる、南佐久の名峰。山頂からは八ヶ岳、南・北アルプス、浅間山などが見わたせる、360度の大パノラマが広がります。',
- d:[['見ごろ','6月中旬〜7月中旬はシャクナゲの群生'],['登山口','栗生（くりゅう）登山口'],['目安','登山道 約3km・約2時間']]},
-{n:'天狗山',y:'てんぐやま',k:'mt',x:206,yy:420,
- t:'川上村との境にある山。山頂は視界がひらけ、すばらしい眺めが楽しめます。初夏にはシャクナゲの群生が見られます。',
- d:[['見ごろ','6月中旬〜7月中旬はシャクナゲ'],['目安','登山道 約1.5km・約1時間']]}
+{n:'不戦の像',y:'ふせんのぞう',k:'rekishi',x:124,y0:124,v:['statue',58,196],l:[58,246,'middle'],
+ t:'村の入口、村境の「別れの松」の前に建つ、出征する兵士を見送る母と子のブロンズ像（山崎豊三 作）。戦時中、この松の下で若者たちが村人に送り出されたことから、戦後40年に、戦没者の鎮魂と平和への願いをこめて建てられました。',
+ leg:'母の手にすがる男の子は「お父さん早く帰って」と叫び、母の背には幼子が眠っています。「日本唯一 不戦の像」の表示があります。',
+ d:[['場所','川又、村の入口（北相木村方面から入ってすぐ）']]},
+{n:'新海神社',y:'しんかいじんじゃ',k:'rekishi',x:162,y0:112,v:['shrine',226,92],l:[226,140,'middle'],
+ t:'日向地区の集落を見下ろす斜面に建つ旧村社。室町時代に造られたといわれ、入口には「新海三社神社」の額をかかげた両部鳥居があります。',
+ leg:'文亀3年（1503年）に諏訪神社とともに寄進された青銅の鰐口（わにぐち）は、村の有形文化財です。大永7年（1527年）に社殿を建て替えたときの棟札も残っています。',
+ d:[['場所','日向地区'],['本殿','三間社流造・柿葺（文化8年・1811年と伝わる）']]},
+{n:'諏訪神社',y:'すわじんじゃ',k:'rekishi',x:324,y0:219,v:['shrine2',338,150],l:[338,198,'middle'],
+ t:'和田地区にある神社で、本殿は村の有形文化財。おみかの滝のすぐそばにあり、神社の裏の説明板の脇から滝への遊歩道があります。',
+ leg:'和田地区に伝わる「和田獅子舞」は、村の無形文化財です。',
+ d:[['場所','和田地区（小学校・おみかの滝のそば）']]},
+{n:'おみかの滝',y:'おみかのたき（御三甕の滝）',k:'water',x:316,y0:226,v:['fall',236,292],l:[236,345,'middle'],
+ t:'南相木川にかかる、県の名勝（1991年指定）の滝。落差は約17m。「上ん淵」「中ん淵」「下ん淵」とよばれる、甕（かめ）の形をした三つの滝つぼからなります。岩盤に掘られたトンネルの窓から眺められます。',
+ leg:'昔、和田の家に嫁いだ心やさしい娘「おみか」が、嫁入りの着物をねたんだ姑に滝つぼへ突き落とされた――という悲しい言い伝えが、滝の名の由来です。',
+ d:[['場所','和田地区'],['バス','小海駅から村営バス約20分「小学校前」下車、徒歩約3分']]},
+{n:'南相木小学校',y:'南相木村立南相木小学校',k:'shisetsu',x:308,y0:216,v:['school',338,86],l:[338,34,'middle'],a:'M296 104 C270 140 276 186 302 208',
+ t:'和田地区にある村の小学校。少人数を生かした一人ひとりに行き届いた教育や、地域の食材を中心とした自校給食が特色です。家族で村に移り住んで通う「親子留学」も受け入れています。',
+ d:[['住所','南相木村2904'],['場所','和田地区（おみかの滝・諏訪神社のそば）']]},
+{n:'役場',y:'南相木村役場',k:'shisetsu',x:359,y0:264,v:['office',452,170],l:[452,220,'middle'],
+ t:'村の中心・中島地区にある村役場。南相木ダムのダムカードの配布場所でもあります（ダムを訪れた写真の提示が必要）。',
+ d:[['住所','南相木村3525-1'],['電話','0267-78-2121']]},
+{n:'公民館',y:'南相木村公民館（からまつホール）',k:'shisetsu',x:366,y0:259,v:['hall',570,190],l:[570,240,'middle'],
+ t:'中島地区にある村の公民館。ピアノのある「からまつホール」があり、吹奏楽や合唱の合宿などにも使われています。',
+ d:[['場所','中島地区']]},
+{n:'民俗資料館',y:'南相木村民俗資料館',k:'rekishi',x:352,y0:268,v:['museum',236,402],l:[236,452,'middle'],
+ t:'江戸時代に村芝居の舞台として建てられ、近年まで全国で唯一の茅葺屋根の役場庁舎として知られた旧役場庁舎。いまは民俗資料館として、芝居の名残の廻り舞台や村の郷土資料が展示されています。',
+ d:[['住所','中島3488'],['見学','開館日などは役場にご確認ください']]},
+{n:'診療所',y:'南相木村国保直営診療所',k:'shisetsu',x:356,y0:272,v:['clinic',332,470],l:[332,518,'middle'],
+ t:'中島地区にある村の診療所。具合が悪くなったときの、村内のいちばん身近な医療機関です。',
+ d:[['住所','南相木村3499'],['電話','0267-78-2013']]},
+{n:'立岩湖',y:'たていわこ',k:'water',x:414,y0:362,v:['lake',0,0],l:[444,330,'start'],
+ t:'中島から県道を南へ上った、標高約1070mの湖。一年中釣りができ、冬は氷の上で穴釣り（シナノユキマス・ワカサギ）も楽しめます。',
+ leg:'湖のそばには、高さ約60m・幅約10mの奇岩「立岩」と、その下に落ちる立岩の滝があります。湖畔には宿「立岩荘」もあります。',
+ d:[['散策','湖畔の周回道路 約1km・約15分'],['設備','立岩湖駐車場・公衆トイレ']]},
+{n:'滝見の湯',y:'南相木温泉 滝見の湯',k:'spa',x:478,y0:425,v:['onsen',592,398],l:[592,448,'middle'],
+ t:'南相木渓谷にある日帰り温泉。露天風呂からは、すぐ裏に落ちる「犬ころの滝」を見下ろせます。食事処では村産そば粉の「相木そば」が名物です。',
+ leg:'犬ころの滝の変わった名前は、このあたりの古い地名「犬殺し場」にちなむといわれます。',
+ d:[['住所','南相木村5633-1'],['時間','10:00〜20:30（最終受付20:00）'],['休み','火曜（祝日は営業）、12/31、1/1'],['電話','0267-91-7700'],['近く','立岩湖から車で約5分']]},
+{n:'立原高原',y:'たてはらこうげん',k:'spa',x:495,y0:527,v:['kogen',388,548],l:[388,600,'middle'],
+ t:'天狗山のふもとに広がる高原。カラマツと白樺の林に囲まれた立原高原キャンプ場があり、初夏には約2万株のレンゲツツジが咲きます。天狗山への登山口でもあります。',
+ d:[['行き方','滝見の湯の先、ダム方面との分かれ道を右へ約2.5km'],['キャンプ場','南相木村6325-1（電話 0267-78-2907）'],['天狗山','往復 約3時間30分（キャンプ場の駐車場から）']]},
+{n:'南相木ダム',y:'みなみあいきだむ（奥三川湖）',k:'dam',x:1008,y0:512,v:['dam',1008,512],l:[1000,580,'middle'],
+ t:'南相木川の最上流にあるロックフィルダム（堤高136m・堤頂長444m、2005年完成）。ダムの天端は標高1532mで、日本一高い場所にあるダムです。背面に石灰岩を積んだ「白いダム」としても知られています。',
+ leg:'ダム湖「奥三川湖」のまわりには約5.5kmの散歩道があります。',
+ d:[['行き方','滝見の湯を過ぎた交差点を直進'],['冬','12月上旬〜4月中旬は、奥三川変則交差部〜ダムの間が通行止め']]}
 ];
-const svg=document.getElementById('map');
+S.sort((a,b)=>a.x-b.x);
+const C=i=>String.fromCharCode(0x2460+i);
+const svg=document.getElementById('map'),scroller=document.getElementById('mapscroll');
 let cur=0,filter='all';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const mts=[[300,92,70,62],[250,110,50,40],[355,120,48,42],[60,70,55,40],[130,60,60,46],[200,58,46,34],[206,432,64,52],[140,430,52,40],[285,440,52,44],[70,400,56,42],[370,250,44,40],[30,280,40,34]];
-const mt=([x,y,w,h])=>`<g><polygon points="${x-w},${y+h*.4} ${x},${y-h*.6} ${x+w},${y+h*.4}" fill="var(--mtA)"/><polygon points="${x},${y-h*.6} ${x+w},${y+h*.4} ${x+w*.15},${y+h*.4}" fill="var(--mtB)"/><polygon points="${x-w*.18},${y-h*.6+h*.18} ${x},${y-h*.6} ${x+w*.18},${y-h*.6+h*.18} ${x+w*.05},${y-h*.6+h*.24}" fill="var(--snow)" opacity=".85"/></g>`;
-const trees=[];for(let i=0;i<46;i++){const a=(i*137.5)%360,r=(i*53)%170;const x=200+Math.cos(a)*r*1.15,y=245+Math.sin(a)*r*.9;if(Math.abs(y-(200+ (x-140)*.35))<26)continue;trees.push(`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><polygon points="-5,4 0,-8 5,4" fill="var(--mtB)" opacity=".55"/></g>`)}
-function drawMap(){
- svg.innerHTML=`
- <rect width="400" height="470" fill="var(--land)"/>
- <path d="M0 150 C120 120 280 140 400 190 L400 380 C280 360 140 380 0 340Z" fill="var(--land2)"/>
- ${trees.join('')}
- ${mts.map(mt).join('')}
- <path d="M0 175 C40 180 80 195 118 205 S170 230 200 248 S245 262 270 280 S318 312 338 330" fill="none" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/>
- <path d="M0 175 C40 180 80 195 118 205 S170 230 200 248 S245 262 270 280 S318 312 338 330" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 7"/>
- <ellipse cx="214" cy="250" rx="20" ry="9" fill="var(--water)" transform="rotate(22 214 250)"/>
- <path d="M322 322 C340 310 372 318 380 336 C384 352 360 360 342 350 C330 344 318 336 322 322Z" fill="var(--water)"/>
- <path d="M10 200 C60 200 90 222 125 230 S190 262 240 270 S300 300 330 322" fill="none" stroke="light-dark(#b9a98a,#6b6150)" stroke-width="2" stroke-dasharray="6 4"/>
- <text class="lbl" x="6" y="162">← 小海町・千曲川へ</text>
- <text class="lbl" x="50" y="232">南相木川</text>
- <text class="lbl big" x="86" y="190">和田（村の中心）</text>
- <text class="lbl" x="300" y="16" text-anchor="middle">北相木村</text>
- <text class="lbl" x="206" y="464" text-anchor="middle">川上村</text>
- <text class="lbl" x="394" y="300" text-anchor="end">群馬県 →</text>
- <g transform="translate(372 40)"><circle r="18" fill="var(--card)" opacity=".85"/><polygon points="0,-13 5,3 0,0 -5,3" fill="var(--pin)"/><text x="0" y="14" text-anchor="middle" style="font:700 10px sans-serif;fill:var(--ink)">北</text></g>
- ${S.map((s,i)=>`<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${esc(s.n)}">
-   <circle cx="${s.x}" cy="${s.yy}" r="22" fill="transparent"/>
-   <g class="dot"><path d="M${s.x} ${s.yy+2} l-9 -13 a11 11 0 1 1 18 0z" fill="var(--pin)" stroke="#fff" stroke-width="2"/>
-   <text x="${s.x}" y="${s.yy-13}" text-anchor="middle" style="font:900 12px sans-serif;fill:#fff">${i+1}</text></g>
- </g>`).join('')}`;
- svg.querySelectorAll('.pin').forEach(p=>{
-  const go=()=>show(+p.dataset.i,true);
+const rnd=(i)=>{const x=Math.sin(i*91.7+3.1)*43758.5;return x-Math.floor(x)};
+/* ---- illustrations ---- */
+const V={
+ statue:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="22" rx="30" ry="7" fill="#7aa95c" opacity=".5"/><rect x="-16" y="4" width="32" height="18" rx="2" fill="#a7a49c"/><rect x="-20" y="18" width="40" height="6" fill="#8f8b82"/><path d="M-6 4 C-8 -10 -6 -24 0 -28 C6 -24 8 -10 6 4Z" fill="#5f7d6a"/><circle cx="0" cy="-31" r="5" fill="#5f7d6a"/><path d="M5 -18 C10 -18 12 -14 11 -10 C8 -8 5 -10 5 -14Z" fill="#4e6b59"/><path d="M-9 4 C-11 -4 -10 -10 -7 -12 C-5 -10 -5 -2 -5 4Z" fill="#4e6b59"/><circle cx="-8" cy="-15" r="3" fill="#4e6b59"/>${[[-26,16],[24,18],[-30,8]].map(([a,b])=>`<use href="#flw" x="${a-6}" y="${b-6}" width="12" height="12"/>`).join('')}</g>`,
+ shrine:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="26" rx="40" ry="7" fill="#7aa95c" opacity=".5"/><rect x="-26" y="20" width="52" height="6" fill="#c8c0ae"/><rect x="-22" y="-2" width="44" height="22" fill="#b98a5a"/><rect x="-6" y="4" width="12" height="16" fill="#7a5233"/><path d="M-36 -2 Q0 -12 36 -2 L28 -16 Q0 -24 -28 -16Z" fill="#6d6a66"/><path d="M-30 -16 Q0 -26 30 -16 L20 -26 Q0 -32 -20 -26Z" fill="#85817b"/><path d="M-4 -30 h8 v4 h-8Z" fill="#c9a24a"/><g transform="translate(-48 6)"><rect x="-1.5" y="-16" width="3" height="20" fill="#d9573e"/><rect x="11" y="-16" width="3" height="20" fill="#d9573e"/><rect x="-5" y="-19" width="23" height="3.5" fill="#d9573e"/><rect x="-2" y="-13" width="17" height="2" fill="#d9573e"/></g></g>`,
+ shrine2:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="24" rx="34" ry="6" fill="#7aa95c" opacity=".5"/><rect x="-18" y="0" width="36" height="20" fill="#a97b4c"/><rect x="-5" y="5" width="10" height="15" fill="#6d4a2d"/><path d="M-28 1 Q0 -9 28 1 L20 -14 Q0 -20 -20 -14Z" fill="#7b5a3c"/><path d="M-3 -18 h6 v4 h-6Z" fill="#c9a24a"/><rect x="-22" y="20" width="44" height="5" fill="#c8c0ae"/></g>`,
+ fall:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-40 18 Q-30 -30 0 -32 Q30 -30 40 18Z" fill="#7d8a7c"/><path d="M-34 18 Q-26 -22 -6 -26 L-10 18Z" fill="#949f92"/><path d="M-10 -26 Q0 -28 10 -26 L12 14 L-12 14Z" fill="#bfe3f4"/><path d="M-6 -24 v34 M0 -26 v38 M6 -24 v34" stroke="#fff" stroke-width="2" opacity=".9"/><ellipse cx="0" cy="20" rx="30" ry="8" fill="#6db7e0"/><ellipse cx="0" cy="18" rx="16" ry="4" fill="#fff" opacity=".6"/><circle cx="-30" cy="18" r="8" fill="#9aa39a"/><circle cx="30" cy="20" r="9" fill="#8a948a"/><use href="#tree" x="-58" y="-26" width="28" height="34"/><use href="#tree2" x="30" y="-30" width="28" height="34"/></g>`,
+ school:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="24" rx="50" ry="7" fill="#7aa95c" opacity=".5"/><rect x="-44" y="-8" width="88" height="30" fill="#f7efdc"/><path d="M-48 -8 L-42 -18 L42 -18 L48 -8Z" fill="#b5654a"/><rect x="-10" y="-30" width="20" height="16" fill="#f7efdc"/><path d="M-13 -30 L0 -40 L13 -30Z" fill="#b5654a"/><circle cx="0" cy="-22" r="5" fill="#fff" stroke="#8a6a4a" stroke-width="1.2"/><path d="M0 -25 v3 h2" stroke="#4b3b2e" stroke-width="1" fill="none"/><g fill="#8cc2e2">${[-36,-24,12,24,36].map(a=>`<rect x="${a-4}" y="-3" width="8" height="8"/><rect x="${a-4}" y="9" width="8" height="8"/>`).join('')}</g><rect x="-7" y="6" width="14" height="16" fill="#9a6a44"/><path d="M-60 22 h22 M38 22 h22" stroke="#d9c49a" stroke-width="3"/></g>`,
+ office:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="24" rx="46" ry="7" fill="#7aa95c" opacity=".5"/><rect x="-38" y="-14" width="76" height="36" fill="#f1e6cf"/><path d="M-42 -14 L-36 -24 L36 -24 L42 -14Z" fill="#7d8796"/><g fill="#7fb3db">${[-30,-18,-6,6,18,30].map(a=>`<rect x="${a-4}" y="-9" width="8" height="8"/><rect x="${a-4}" y="4" width="8" height="8"/>`).join('')}</g><rect x="-7" y="8" width="14" height="14" fill="#9a6a44"/><path d="M-12 -14 L0 -21 L12 -14Z" fill="#f1e6cf"/><circle cx="0" cy="-16" r="2.4" fill="#d63b2a"/></g>`,
+ hall:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="24" rx="44" ry="7" fill="#7aa95c" opacity=".5"/><rect x="-36" y="-4" width="72" height="26" fill="#efe3cc"/><path d="M-44 -2 L-30 -20 L30 -20 L44 -2Z" fill="#8b6f58"/><g fill="#7fb3db"><rect x="-28" y="3" width="14" height="9"/><rect x="14" y="3" width="14" height="9"/></g><rect x="-8" y="6" width="16" height="16" fill="#9a6a44"/></g>`,
+ museum:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="26" rx="48" ry="7" fill="#7aa95c" opacity=".5"/><rect x="-34" y="-2" width="68" height="26" fill="#a9825a"/><path d="M-34 -2 v26 M-12 -2 v26 M12 -2 v26 M34 -2 v26" stroke="#6b4b30" stroke-width="2"/><rect x="-28" y="4" width="12" height="10" fill="#e9dcc0"/><rect x="16" y="4" width="12" height="10" fill="#e9dcc0"/><path d="M-46 -2 Q-30 -40 0 -42 Q30 -40 46 -2Z" fill="#d7b46a"/><path d="M-46 -2 Q-30 -40 0 -42 Q-20 -30 -28 -2Z" fill="#e6c983"/><path d="M-36 -10 Q0 -16 36 -10" stroke="#b48f47" stroke-width="1.5" fill="none"/><rect x="-40" y="24" width="80" height="5" fill="#b9b3a5"/></g>`,
+ clinic:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="22" rx="38" ry="6" fill="#7aa95c" opacity=".5"/><rect x="-30" y="-8" width="60" height="28" fill="#fbfbf6"/><path d="M-34 -8 L0 -24 L34 -8Z" fill="#9aa3ad"/><g fill="#8cc2e2"><rect x="-24" y="-2" width="10" height="9"/><rect x="14" y="-2" width="10" height="9"/></g><rect x="-6" y="6" width="12" height="14" fill="#cfe7f2" stroke="#9aa3ad"/><path d="M-3 -19 h6 v-4 h4 v6 h-4 v4 h-6 v-4 h-4 v-6 h4Z" fill="#2fa45a" transform="translate(0 4)"/></g>`,
+ onsen:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="6" cy="22" rx="46" ry="12" fill="#7cc3e6"/><g fill="#a2a89f">${[[-36,20],[-24,28],[-6,32],[14,32],[32,28],[46,20]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="9" ry="6"/>`).join('')}</g><rect x="-26" y="-14" width="52" height="26" fill="#b88a5c"/><path d="M-34 -12 L0 -32 L34 -12Z" fill="#6f5642"/><rect x="-14" y="-8" width="28" height="16" fill="#b6455a"/><text x="0" y="5" text-anchor="middle" style="font:700 12px sans-serif;fill:#fff">♨</text><path d="M-20 -36 q-5 -6 0 -12 q5 -6 0 -12 M24 -34 q-5 -6 0 -12 q5 -6 0 -12" stroke="#fff" stroke-width="3" fill="none" opacity=".9" stroke-linecap="round"/></g>`,
+ kogen:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="20" rx="56" ry="12" fill="#b8dc8a"/>${[[-40,10],[-28,16],[-14,8],[0,16],[14,10],[30,16],[42,8],[-20,22],[22,22]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="4" fill="${i%2?'#f08a4a':'#f3a3c0'}"/>`).join('')}<path d="M-50 4 h100 M-50 -6 h100" stroke="#9a7148" stroke-width="2.5"/>${[-48,-24,0,24,48].map(a=>`<rect x="${a-2}" y="-12" width="4" height="22" fill="#8a6440"/>`).join('')}<path d="M20 -2 L34 -26 L48 -2Z" fill="#f0c04a"/><path d="M34 -26 L48 -2 L34 -2Z" fill="#d9a43a"/><use href="#tree2" x="-64" y="-36" width="28" height="34"/><use href="#pine" x="-30" y="-46" width="24" height="42"/></g>`,
+ dam:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M6 -26 C40 -40 110 -34 120 -10 C126 8 90 16 50 12 C20 10 4 0 6 -26Z" fill="#6fb6df"/><path d="M-28 -28 L10 -30 L18 22 L-36 20Z" fill="#f4f2ec" stroke="#b9b6ad" stroke-width="1.5"/><path d="M-30 -16 L13 -18 M-32 -4 L15 -6 M-34 8 L16 6" stroke="#cfcbc0" stroke-width="1.5"/><path d="M-36 20 C-50 30 -70 30 -90 40" stroke="#8cc8ea" stroke-width="6" fill="none" stroke-linecap="round"/></g>`
+};
+/* ---- base map ---- */
+function base(){
+ let trees='';
+ const keep=[[0,0,1140,22]];
+ for(let i=0;i<330;i++){
+  const x=10+rnd(i)*1120,y=30+rnd(i+500)*620;
+  const t=rnd(i+900)<.45?'pine':rnd(i+1300)<.5?'tree':'tree2',s=.7+rnd(i+77)*.5;
+  trees+=`<use href="#${t}" x="${(x-14*s).toFixed(0)}" y="${(y-30*s).toFixed(0)}" width="${(28*s).toFixed(0)}" height="${(34*s).toFixed(0)}"/>`;
+ }
+ const hill=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+ const road=(d,w=10)=>`<path d="${d}" fill="none" stroke="#fbd6d8" stroke-width="${w+8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f08f98" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 9" opacity=".7"/>`;
+ const river=(d,w=7)=>`<path d="${d}" fill="none" stroke="#bfe3f4" stroke-width="${w+6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#5fb0e0" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const mtn=(x,y,w,h,c1,c2)=>`<path d="M${x-w} ${y} Q${x-w*.4} ${y-h*.7} ${x} ${y-h} Q${x+w*.45} ${y-h*.6} ${x+w} ${y}Z" fill="${c1}"/><path d="M${x} ${y-h} Q${x+w*.45} ${y-h*.6} ${x+w} ${y} L${x+w*.2} ${y} Q${x+w*.15} ${y-h*.5} ${x} ${y-h}Z" fill="${c2}"/>`;
+ return `
+ <rect width="1140" height="660" fill="#e9f3d6"/>
+ <g filter="url(#wc)" opacity=".95">
+  ${hill('M0 0 H1140 V120 C1000 160 900 90 760 130 C640 160 560 100 430 120 C300 140 220 60 0 110Z','#d6eab7')}
+  ${hill('M0 660 V520 C120 470 220 560 330 520 C440 480 520 600 640 560 C760 520 860 600 1000 560 C1060 545 1110 560 1140 570 V660Z','#d2e8b0')}
+  ${hill('M600 300 C660 230 820 220 900 290 C860 330 680 340 600 300Z','#c5e0a0')}
+  ${mtn(739,300,120,110,'#9cc97a','#7fb35f')}${mtn(497,640,92,70,'#9cc97a','#7fb35f')}
+  ${mtn(920,170,110,80,'#b5d98c','#9cc97a')}${mtn(1080,250,90,90,'#b5d98c','#9cc97a')}${mtn(60,60,90,60,'#b5d98c','#9cc97a')}${mtn(820,640,100,70,'#b5d98c','#9cc97a')}
+ </g>
+ <g opacity=".95">${trees}</g>
+ <g filter="url(#wc)">
+  ${river('M60 0 C80 30 96 60 104 90 S110 112 120 118 C140 126 170 140 205 160 S270 196 306 214 S342 240 358 258 S372 286 380 310 S396 346 410 362 S426 394 446 414 S470 434 488 446 S570 470 651 492 S800 504 940 506')}
+  ${river('M372 256 C420 250 470 250 530 262 S640 300 720 340',5)}
+  ${river('M108 106 C130 80 160 56 200 36 S260 10 280 0',5)}
+  ${road('M48 0 C62 30 84 60 98 82 S108 104 115 118')}
+  ${road('M115 118 C130 92 156 66 196 44 S250 16 270 0')}
+  ${road('M115 118 C140 130 172 146 210 166 S268 194 302 210 S338 234 359 262 S386 286 398 306 S424 340 436 360 S452 392 466 408 S478 420 482 428 S488 436 486 446 S482 480 488 505 S494 520 495 527 S516 556 538 582 S562 608 568 660')}
+  ${road('M486 444 C530 456 590 470 651 484 S780 500 880 506 S960 510 990 512',8)}
+  ${road('M362 262 C410 252 460 250 520 258 S620 288 700 330',6)}
+  <ellipse cx="408" cy="360" rx="20" ry="11" fill="#5fb0e0" transform="rotate(35 408 360)"/>
+  <ellipse cx="408" cy="360" rx="20" ry="11" fill="none" stroke="#bfe3f4" stroke-width="4" transform="rotate(35 408 360)"/>
+ </g>
+ <path d="M418 352 l-12 2" stroke="#9a7148" stroke-width="4"/>
+ <path d="M384 350 l3 -22 l7 0 l2 22Z" fill="#9a8f80"/>
+ <g transform="translate(640 54)"><path d="M-150 10 C-170 -20 -130 -46 -96 -36 C-80 -62 -30 -64 -10 -46 C10 -66 70 -64 86 -40 C120 -50 160 -24 150 6 C170 30 130 52 100 42 C80 64 30 62 10 46 C-10 64 -70 62 -90 44 C-130 56 -170 36 -150 10Z" fill="#fde3e6" stroke="#f3b3bb" stroke-width="3"/><text x="0" y="-6" text-anchor="middle" style="font:900 30px 'Zen Maru Gothic',sans-serif;fill:#7a3b2a">南相木村</text><text x="0" y="30" text-anchor="middle" style="font:900 30px 'Zen Maru Gothic',sans-serif;fill:#7a3b2a">観光マップ</text></g>
+ <g transform="translate(640 128)"><rect x="-182" y="-17" width="364" height="28" rx="14" fill="#fffdf4" stroke="#f08f98" stroke-width="2"/><text class="t" x="0" y="2" text-anchor="middle" style="stroke:none;font-size:15px;fill:#c8331f">案内場所をクリックすると、詳細の説明があります</text></g>
+ <g class="sign" transform="translate(150 22)"><rect x="-4" y="-16" width="128" height="26" rx="4"/><text class="t" x="60" y="2" text-anchor="middle" style="stroke:none">北相木村へ ↗</text></g>
+ <g class="sign" transform="translate(4 22)"><rect x="0" y="-16" width="120" height="26" rx="4"/><text class="t" x="60" y="2" text-anchor="middle" style="stroke:none">↖ 小海町・R141</text></g>
+ <g class="sign" transform="translate(578 640)"><rect x="0" y="-18" width="150" height="26" rx="4"/><text class="t" x="75" y="0" text-anchor="middle" style="stroke:none">↓ 川上村（馬越峠）</text></g>
+ <g class="sign" transform="translate(1000 452)"><rect x="0" y="-18" width="134" height="26" rx="4"/><text class="t" x="67" y="0" text-anchor="middle" style="stroke:none">群馬県 上野村 →</text></g>
+ <g transform="translate(378 276)"><rect x="-4" y="-17" width="56" height="24" rx="12" fill="#fff6e2" stroke="#e0a35a" stroke-width="2"/><text class="t" x="24" y="1" text-anchor="middle" style="stroke:none;font-size:15px">中島</text></g>
+ <g transform="translate(96 150)"><rect x="-4" y="-17" width="56" height="24" rx="12" fill="#fff6e2" stroke="#e0a35a" stroke-width="2"/><text class="t" x="24" y="1" text-anchor="middle" style="stroke:none;font-size:15px">川又</text></g>
+ <g transform="translate(640 318)"><rect x="-4" y="-17" width="56" height="24" rx="12" fill="#fff6e2" stroke="#e0a35a" stroke-width="2"/><text class="t" x="24" y="1" text-anchor="middle" style="stroke:none;font-size:15px">栗生</text></g>
+ <text class="t" x="739" y="214" text-anchor="middle">御座山</text>
+ <text class="t" x="560" y="618" text-anchor="end">天狗山</text>
+ <text class="t" x="168" y="186">南相木川</text>
+ <text class="t" x="760" y="526">三川</text>
+ <text class="t" x="216" y="122">日向</text>
+ 
+ <g transform="translate(1100 70)"><circle r="22" fill="#fffdf4" stroke="#d9cfb8"/><path d="M0 -16 L6 4 L0 0 L-6 4Z" fill="#d63b2a"/><text y="17" text-anchor="middle" style="font:700 10px sans-serif;fill:#4b3b2e">北</text></g>
+ <g transform="translate(20 640)"><path d="M0 0 h63" stroke="#4b3b2e" stroke-width="2.5"/><path d="M0 -5 v10 M63 -5 v10" stroke="#4b3b2e" stroke-width="2"/><text class="t" x="70" y="5">1km</text></g>`;
+}
+function spotSvg(i){
+ const s=S[i],[vt,vx,vy]=s.v,[lx,ly,la]=s.l,w=(s.n.length+1)*17+16;
+ const rx=la==='middle'?lx-w/2:la==='start'?lx-6:lx-w+6;
+ const dim=filter!=='all'&&s.k!==filter;
+ const lead=s.a?`<path d="${s.a}" fill="none" stroke="#c8331f" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)"/>`:vt==='lake'||vt==='dam'?'':`<path d="M${s.x} ${s.y0} L${vx} ${vy}" stroke="#c8331f" stroke-width="1.6" stroke-dasharray="4 3" opacity=".85"/>`;
+ return `<g class="spot${i===cur?' on':''}${dim?' dim':''}" data-i="${i}" tabindex="0" role="button" aria-label="${i+1} ${esc(s.n)}">
+  ${lead}${vt!=='lake'?V[vt](vx,vy):''}
+  <rect class="hl" x="${rx}" y="${ly-19}" width="${w}" height="26" rx="8"/>
+  <text class="lb" x="${lx}" y="${ly}" text-anchor="${la}">${C(i)} ${esc(s.n)}</text>
+  <circle cx="${s.x}" cy="${s.y0}" r="12" fill="transparent"/>
+  <circle cx="${s.x}" cy="${s.y0}" r="5.5" fill="#d63b2a" stroke="#fff" stroke-width="2"/></g>`;
+}
+function renderSpots(){
+ const order=S.map((_,i)=>i).sort((a,b)=>(a===cur)-(b===cur));
+ svg.querySelector('#spots').innerHTML=order.map(spotSvg).join('');
+ svg.querySelectorAll('.spot').forEach(p=>{
+  const go=()=>show(+p.dataset.i,true,false);
   p.addEventListener('click',go);
   p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
  });
-}
-function paint(){
- svg.querySelectorAll('.pin').forEach(p=>{const i=+p.dataset.i;p.classList.toggle('on',i===cur);p.classList.toggle('dim',filter!=='all'&&S[i].k!==filter)});
- const on=svg.querySelector('.pin.on');if(on)svg.appendChild(on);
  document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur));
 }
+const rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function centerOn(i){const r=svg.getBoundingClientRect(),px=S[i].x/1140*r.width;scroller.scrollTo({left:Math.max(0,px-scroller.clientWidth/2),behavior:rm()})}
 function visible(){return S.map((s,i)=>i).filter(i=>filter==='all'||S[i].k===filter)}
-function show(i,scroll){
+function show(i,scroll,center){
  cur=i;const s=S[i];
- const q=encodeURIComponent('南相木村 '+s.n.replace(/（.*?）/,'').replace('交流センター ',''));
+ const QN={'役場':'南相木村役場','公民館':'南相木村公民館','診療所':'南相木村国保直営診療所','民俗資料館':'南相木村民俗資料館','おみかの滝':'御三甕の滝 南相木村','滝見の湯':'南相木温泉 滝見の湯'};
+ const q=encodeURIComponent(QN[s.n]||'南相木村 '+s.n);
  document.getElementById('card').innerHTML=`
-  <span class="kind">${i+1}・${KINDS[s.k]}</span>
-  <h2>${esc(s.n)}</h2><div class="yomi">${esc(s.y)}</div>
+  <span class="kind">${KINDS[s.k]}</span>
+  <h2>${C(i)} ${esc(s.n)}</h2><div class="yomi">${esc(s.y)}</div>
   <p>${esc(s.t)}</p>
   ${s.leg?`<div class="legend">${esc(s.leg)}</div>`:''}
   <dl>${s.d.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
   <div class="nav"><button type="button" id="back">案内地図に戻る</button><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Googleマップで見る</a></div>`;
- document.getElementById('back').onclick=()=>document.querySelector('.mapwrap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
- paint();
- if(scroll){const c=document.getElementById('card');const r=c.getBoundingClientRect();if(r.top>innerHeight*.6||r.top<0)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+ document.getElementById('back').onclick=()=>document.querySelector('.mapwrap').scrollIntoView({behavior:rm(),block:'start'});
+ renderSpots();
+ if(center)centerOn(i);
+ if(scroll){const c=document.getElementById('card');const r=c.getBoundingClientRect();if(r.top>innerHeight*.6||r.top<0)c.scrollIntoView({behavior:rm(),block:'start'})}
 }
 function list(){
- document.getElementById('list').innerHTML=visible().map(i=>`<li><button type="button" data-i="${i}"><span class="num">${i+1}</span><span>${esc(S[i].n)}<small>${KINDS[S[i].k]}・${esc(S[i].y)}</small></span></button></li>`).join('');
- document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>{closeAll();show(+b.dataset.i,true)});
- paint();
+ document.getElementById('list').innerHTML=visible().map(i=>`<li><button type="button" data-i="${i}"><span class="num">${C(i)}</span><span>${esc(S[i].n)}<small>${KINDS[S[i].k]}・${esc(S[i].y)}</small></span></button></li>`).join('');
+ document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>{closeAll();show(+b.dataset.i,true,true)});
 }
 let opener=null;
 function openSheet(id,btn){opener=btn;const s=document.getElementById(id);s.hidden=false;s.querySelector('.close').focus();document.body.style.overflow='hidden'}
@@ -214,9 +300,11 @@ function chips(){
  const opts=[['all','すべて'],...Object.entries(KINDS)];
  const box=document.getElementById('chips');
  box.innerHTML=opts.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===filter}">${l}</button>`).join('');
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.k;chips();list();const v=visible();show(v.includes(cur)?cur:v[0],false)});
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.k;chips();list();const v=visible();show(v.includes(cur)?cur:v[0],false,true)});
 }
-drawMap();chips();list();show(0,false);
+svg.innerHTML=base()+'<g id="spots"></g>';
+chips();list();show(S.findIndex(s=>s.n==='役場'),false,false);
+requestAnimationFrame(()=>{const r=svg.getBoundingClientRect(),px=360/1140*r.width;scroller.scrollLeft=Math.max(0,px-scroller.clientWidth/2)});
 }
 </script>
 </body>
